@@ -16,7 +16,7 @@ const BUILDING_COLORS = ['#1a1a2e', '#16213e', '#0f3460', '#1a1a3e', '#252550', 
 
 const SKYSCRAPER_POSITIONS: [number, number][] = [
   [-15, -10], [15, -10], [-20, -20], [20, -20],
-  [-8, -25], [8, -25], [0, -30], [-12, -15], [12, -15]
+  [-10, -25], [10, -25], [-18, -30], [18, -30], [-12, -15], [12, -15]
 ]
 
 export function CityBuildings() {
@@ -24,11 +24,18 @@ export function CityBuildings() {
     const buildingData: BuildingData[] = []
     let seedCounter = 0
     
+    // Street corridor width (buildings stay outside this area)
+    const streetWidth = 5
+    
     // Create grid of buildings
     for (let x = -30; x <= 30; x += 3) {
       for (let z = -40; z <= 5; z += 3) {
-        // Skip center area for better composition
-        if (Math.abs(x) < 8 && z > -15) continue
+        // Skip street corridor area (center of scene)
+        // This creates a clear path from the camera to the house
+        if (Math.abs(x) < streetWidth) continue
+        
+        // Also skip the area right in front where text is
+        if (Math.abs(x) < 8 && z > -5) continue
         
         seedCounter++
         const height = 2 + seededRandom(seedCounter) * 12
@@ -37,8 +44,12 @@ export function CityBuildings() {
         const colorIndex = Math.floor(seededRandom(seedCounter + 300) * BUILDING_COLORS.length)
         const color = BUILDING_COLORS[colorIndex]
         
-        // Add some randomness to position
-        const offsetX = (seededRandom(seedCounter + 400) - 0.5) * 1
+        // Add some randomness to position, but keep away from street
+        let offsetX = (seededRandom(seedCounter + 400) - 0.5) * 1
+        // Push buildings slightly away from street
+        if (x > 0) offsetX = Math.max(0, offsetX)
+        if (x < 0) offsetX = Math.min(0, offsetX)
+        
         const offsetZ = (seededRandom(seedCounter + 500) - 0.5) * 1
         
         buildingData.push({
@@ -53,8 +64,11 @@ export function CityBuildings() {
       }
     }
     
-    // Add taller skyscrapers
+    // Add taller skyscrapers (positioned away from street)
     SKYSCRAPER_POSITIONS.forEach(([x, z], i) => {
+      // Skip skyscrapers that would block the street
+      if (Math.abs(x) < 6) return
+      
       seedCounter = 10000 + i
       const height = 15 + seededRandom(seedCounter) * 10
       const colorIndex = Math.floor(seededRandom(seedCounter + 100) * BUILDING_COLORS.length)

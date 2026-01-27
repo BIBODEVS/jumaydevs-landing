@@ -2,6 +2,8 @@ import { CameraController } from './CameraController'
 import { Stars } from './Stars'
 import { Ground } from './Ground'
 import { CityBuildings } from './CityBuildings'
+import { Street } from './Street'
+import { House } from './House'
 
 export function CityScene() {
   return (
@@ -19,7 +21,9 @@ export function CityScene() {
       <CameraController />
       <Stars />
       <Ground />
+      <Street />
       <CityBuildings />
+      <House />
     </>
   )
 }

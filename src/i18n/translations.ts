@@ -5,6 +5,19 @@ export interface TranslationData {
     description: string
     cta: string
   }
+  form: {
+    title: string
+    name: string
+    namePlaceholder: string
+    telegram: string
+    telegramPlaceholder: string
+    phone: string
+    phonePlaceholder: string
+    send: string
+    sending: string
+    success: string
+    back: string
+  }
 }
 
 export const translations: Record<'ru' | 'en', TranslationData> = {
@@ -15,6 +28,19 @@ export const translations: Record<'ru' | 'en', TranslationData> = {
       description: 'Аутсорс разработка веб-сайтов, мобильных приложений и Web3 решений. От идеи до продакшена и поддержки.',
       cta: 'Связаться с нами',
     },
+    form: {
+      title: 'Свяжитесь с нами',
+      name: 'Имя',
+      namePlaceholder: 'Ваше имя',
+      telegram: 'Telegram',
+      telegramPlaceholder: '@username',
+      phone: 'Телефон',
+      phonePlaceholder: '+7 999 123 4567',
+      send: 'Отправить',
+      sending: 'Отправка...',
+      success: 'Сообщение отправлено!',
+      back: 'Назад',
+    },
   },
   en: {
     title: 'Jumay Devs — Development for Startups',
@@ -22,6 +48,19 @@ export const translations: Record<'ru' | 'en', TranslationData> = {
       subtitle: 'Development team for startups and digital products',
       description: 'Outsource development of websites, mobile apps, and Web3 solutions. From idea to production and support.',
       cta: 'Contact Us',
+    },
+    form: {
+      title: 'Contact Us',
+      name: 'Name',
+      namePlaceholder: 'Your name',
+      telegram: 'Telegram',
+      telegramPlaceholder: '@username',
+      phone: 'Phone',
+      phonePlaceholder: '+1 234 567 8900',
+      send: 'Send',
+      sending: 'Sending...',
+      success: 'Message sent successfully!',
+      back: 'Back',
     },
   },
 }
