@@ -17,6 +17,7 @@ export interface TranslationData {
     sending: string
     success: string
     back: string
+    error: string
   }
 }
 
@@ -40,6 +41,7 @@ export const translations: Record<'ru' | 'en', TranslationData> = {
       sending: 'Отправка...',
       success: 'Сообщение отправлено!',
       back: 'Назад',
+      error: 'Не удалось отправить сообщение. Попробуйте ещё раз.',
     },
   },
   en: {
@@ -61,6 +63,7 @@ export const translations: Record<'ru' | 'en', TranslationData> = {
       sending: 'Sending...',
       success: 'Message sent successfully!',
       back: 'Back',
+      error: 'Failed to send message. Please try again.',
     },
   },
 }

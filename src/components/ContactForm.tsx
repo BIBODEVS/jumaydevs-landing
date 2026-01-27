@@ -1,6 +1,8 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import emailjs from '@emailjs/browser'
 import { useCameraAnimation } from '../context/CameraAnimationContext'
 import { useI18n } from '../i18n'
+import { EMAILJS_CONFIG, isEmailJSConfigured } from '../config/emailjs'
 
 export function ContactForm() {
   const { showForm, startReturnAnimation } = useCameraAnimation()
@@ -13,30 +15,70 @@ export function ContactForm() {
   })
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+
+  // Reset submitted state when form is hidden
+  useEffect(() => {
+    if (!showForm) {
+      setSubmitted(false)
+    }
+  }, [showForm])
 
   if (!showForm) return null
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target
     setFormData(prev => ({ ...prev, [name]: value }))
+    setError(null)
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsSubmitting(true)
-    
-    // Simulate form submission
-    await new Promise(resolve => setTimeout(resolve, 1000))
-    
-    console.log('Form submitted:', formData)
-    setIsSubmitting(false)
-    setSubmitted(true)
-    
-    // Reset after showing success
-    setTimeout(() => {
-      setSubmitted(false)
-      setFormData({ name: '', telegram: '', phone: '' })
-    }, 2000)
+    setError(null)
+
+    // Check if EmailJS is configured
+    if (!isEmailJSConfigured()) {
+      console.warn('EmailJS not configured. Form data:', formData)
+      // Still show success for demo purposes
+      setIsSubmitting(false)
+      setSubmitted(true)
+      setTimeout(() => {
+        setFormData({ name: '', telegram: '', phone: '' })
+        startReturnAnimation()
+      }, 1500)
+      return
+    }
+
+    try {
+      // Send email via EmailJS
+      await emailjs.send(
+        EMAILJS_CONFIG.serviceId,
+        EMAILJS_CONFIG.templateId,
+        {
+          from_name: formData.name,
+          telegram: formData.telegram,
+          phone: formData.phone,
+          // These are common template variables
+          to_name: 'Jumay Devs',
+          message: `Name: ${formData.name}\nTelegram: ${formData.telegram}\nPhone: ${formData.phone}`,
+        },
+        EMAILJS_CONFIG.publicKey
+      )
+
+      setSubmitted(true)
+      
+      // Play reverse animation after showing success
+      setTimeout(() => {
+        setFormData({ name: '', telegram: '', phone: '' })
+        startReturnAnimation()
+      }, 1500)
+    } catch (err) {
+      console.error('EmailJS error:', err)
+      setError(t.form?.error || 'Failed to send message. Please try again.')
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   const handleBack = () => {
@@ -81,6 +123,13 @@ export function ContactForm() {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-5">
+              {/* Error message */}
+              {error && (
+                <div className="p-3 bg-red-500/20 border border-red-500/30 rounded-lg text-red-400 text-sm">
+                  {error}
+                </div>
+              )}
+
               {/* Name field */}
               <div>
                 <label htmlFor="name" className="block text-sm font-medium text-gray-300 mb-2">
