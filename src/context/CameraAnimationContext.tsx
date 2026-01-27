@@ -1,19 +1,5 @@
-import { createContext, useContext, useState, useCallback, ReactNode } from 'react'
-
-type AnimationPhase = 'idle' | 'fading' | 'moving' | 'arrived' | 'returning'
-
-interface CameraAnimationContextType {
-  animationPhase: AnimationPhase
-  animationProgress: number
-  showForm: boolean
-  startAnimation: () => void
-  setAnimationProgress: (progress: number) => void
-  setShowForm: (show: boolean) => void
-  setAnimationPhase: (phase: AnimationPhase) => void
-  startReturnAnimation: () => void
-}
-
-const CameraAnimationContext = createContext<CameraAnimationContextType | null>(null)
+import { useState, useCallback, type ReactNode } from 'react'
+import { CameraAnimationContext, type AnimationPhase } from './cameraAnimationTypes'
 
 export function CameraAnimationProvider({ children }: { children: ReactNode }) {
   const [animationPhase, setAnimationPhase] = useState<AnimationPhase>('idle')
@@ -48,12 +34,4 @@ export function CameraAnimationProvider({ children }: { children: ReactNode }) {
       {children}
     </CameraAnimationContext.Provider>
   )
-}
-
-export function useCameraAnimation() {
-  const context = useContext(CameraAnimationContext)
-  if (!context) {
-    throw new Error('useCameraAnimation must be used within CameraAnimationProvider')
-  }
-  return context
 }

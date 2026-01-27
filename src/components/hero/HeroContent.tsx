@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useI18n } from '../../i18n'
-import { useCameraAnimation } from '../../context/CameraAnimationContext'
+import { useCameraAnimation } from '../../hooks/useCameraAnimation'
 
 export function HeroContent() {
   const { t } = useI18n()
