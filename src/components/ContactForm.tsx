@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import emailjs from '@emailjs/browser'
-import { useCameraAnimation } from '../context/CameraAnimationContext'
+import { useCameraAnimation } from '../hooks/useCameraAnimation'
 import { useI18n } from '../i18n'
 import { EMAILJS_CONFIG, isEmailJSConfigured } from '../config/emailjs'
 

@@ -13,16 +13,6 @@ export function Street() {
     return markings
   }, [])
 
-  // Create sidewalk segments
-  const sidewalks = useMemo(() => {
-    const segments: { position: [number, number, number]; side: 'left' | 'right' }[] = []
-    for (let z = 5; z >= -45; z -= 5) {
-      segments.push({ position: [-streetWidth / 2 - 0.75, 0.05, z], side: 'left' })
-      segments.push({ position: [streetWidth / 2 + 0.75, 0.05, z], side: 'right' })
-    }
-    return segments
-  }, [])
-
   return (
     <group>
       {/* Main road surface */}

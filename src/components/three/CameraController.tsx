@@ -1,6 +1,6 @@
 import { useRef, useEffect } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
-import { useCameraAnimation } from '../../context/CameraAnimationContext'
+import { useCameraAnimation } from '../../hooks/useCameraAnimation'
 
 // Animation path keyframes
 const ANIMATION_PATH = {
