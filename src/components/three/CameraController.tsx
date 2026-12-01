@@ -1,4 +1,5 @@
 import { useRef, useEffect } from 'react'
+import { MathUtils, Vector3 } from 'three'
 import { useFrame, useThree } from '@react-three/fiber'
 import { useCameraAnimation } from '../../hooks/useCameraAnimation'
 
@@ -19,19 +20,22 @@ export function CameraController() {
   
   const mousePosition = useRef({ x: 0, y: 0 })
   const cameraPos = useRef({ x: 0, y: 8, z: 20 })
+  const departureOffset = useRef(new Vector3())
   const animationTime = useRef(0)
   const currentPhase = useRef(animationPhase)
   
   // Sync ref with state
   useEffect(() => {
     if (animationPhase === 'moving' && currentPhase.current !== 'moving') {
+      const { start } = ANIMATION_PATH
+      departureOffset.current.set(camera.position.x - start.x, camera.position.y - start.y, camera.position.z - start.z)
       animationTime.current = 0
     }
     if (animationPhase === 'returning' && currentPhase.current !== 'returning') {
       animationTime.current = 0
     }
     currentPhase.current = animationPhase
-  }, [animationPhase])
+  }, [animationPhase, camera])
 
   // Set initial camera position
   useEffect(() => {
@@ -72,6 +76,12 @@ export function CameraController() {
       cameraPos.current.y = start.y + (end.y - start.y) * progress + cinematicY * (1 - progress)
       cameraPos.current.z = start.z + (end.z - start.z) * progress
       
+      // Merge onto the street centerline before reaching the first lamps.
+      const offsetWeight = 1 - MathUtils.smoothstep(rawProgress, 0, 0.45)
+      cameraPos.current.x += departureOffset.current.x * offsetWeight
+      cameraPos.current.y += departureOffset.current.y * offsetWeight
+      cameraPos.current.z += departureOffset.current.z * offsetWeight
+
       // Update camera position
       state.camera.position.set(
         cameraPos.current.x,
@@ -148,7 +158,6 @@ export function CameraController() {
       state.camera.position.z = cameraPos.current.z
       state.camera.lookAt(0, 3, -15)
     }
-    // 'fading' and 'arrived' phases don't move the camera
   })
 
   return null

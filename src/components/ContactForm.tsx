@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { TelegramIcon, PhoneIcon } from './icons'
 import emailjs from '@emailjs/browser'
 import { useCameraAnimation } from '../hooks/useCameraAnimation'
 import { useI18n } from '../i18n'
@@ -88,13 +89,13 @@ export function ContactForm() {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center animate-fadeIn">
       {/* Backdrop */}
-      <div className="absolute inset-0 bg-[#050510]/80 backdrop-blur-sm" />
+      <div className="absolute inset-0 bg-[#0b140f]/80 backdrop-blur-sm" />
       
       {/* Form container */}
       <div className="relative w-full max-w-md mx-4 animate-slideUp">
-        <div className="relative bg-gradient-to-br from-[#1a1a2e]/95 to-[#16213e]/95 backdrop-blur-md rounded-2xl border border-indigo-500/20 shadow-2xl shadow-indigo-500/10 p-8">
+        <div className="relative bg-gradient-to-br from-[#233429]/95 to-[#17231b]/95 backdrop-blur-md rounded-2xl border border-[#85bf80]/20 shadow-2xl shadow-[#85bf80]/10 p-8">
           {/* Glow effect */}
-          <div className="absolute -inset-1 bg-gradient-to-r from-indigo-500/20 to-purple-500/20 rounded-2xl blur-xl -z-10" />
+          <div className="absolute -inset-1 bg-gradient-to-r from-[#85bf80]/20 to-[#85bf80]/20 rounded-2xl blur-xl -z-10" />
           
           {/* Back button */}
           <button
@@ -108,7 +109,7 @@ export function ContactForm() {
           </button>
 
           {/* Title */}
-          <h2 className="text-2xl font-bold text-white text-center mb-6 mt-4">
+          <h2 className="text-2xl font-bold text-white text-center mb-6 mt-8">
             {t.form?.title || 'Contact Us'}
           </h2>
 
@@ -142,14 +143,15 @@ export function ContactForm() {
                   value={formData.name}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-3 bg-[#0f0f1a] border border-indigo-500/30 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all"
+                  className="w-full px-4 py-3 bg-[#111c15] border border-[#85bf80]/30 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-[#85bf80] focus:ring-1 focus:ring-[#85bf80] transition-all"
                   placeholder={t.form?.namePlaceholder || 'Your name'}
                 />
               </div>
 
               {/* Telegram field */}
               <div>
-                <label htmlFor="telegram" className="block text-sm font-medium text-gray-300 mb-2">
+                <label htmlFor="telegram" className="flex items-center gap-2 text-sm font-medium text-gray-300 mb-2">
+                  <span aria-hidden="true" className="text-[#99d18d] [&_svg]:size-4"><TelegramIcon /></span>
                   {t.form?.telegram || 'Telegram'}
                 </label>
                 <input
@@ -158,14 +160,15 @@ export function ContactForm() {
                   name="telegram"
                   value={formData.telegram}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 bg-[#0f0f1a] border border-indigo-500/30 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all"
+                  className="w-full px-4 py-3 bg-[#111c15] border border-[#85bf80]/30 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-[#85bf80] focus:ring-1 focus:ring-[#85bf80] transition-all"
                   placeholder={t.form?.telegramPlaceholder || '@username'}
                 />
               </div>
 
               {/* Phone field */}
               <div>
-                <label htmlFor="phone" className="block text-sm font-medium text-gray-300 mb-2">
+                <label htmlFor="phone" className="flex items-center gap-2 text-sm font-medium text-gray-300 mb-2">
+                  <span aria-hidden="true" className="text-[#99d18d] [&_svg]:size-4"><PhoneIcon /></span>
                   {t.form?.phone || 'Phone'}
                 </label>
                 <input
@@ -174,7 +177,7 @@ export function ContactForm() {
                   name="phone"
                   value={formData.phone}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 bg-[#0f0f1a] border border-indigo-500/30 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all"
+                  className="w-full px-4 py-3 bg-[#111c15] border border-[#85bf80]/30 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-[#85bf80] focus:ring-1 focus:ring-[#85bf80] transition-all"
                   placeholder={t.form?.phonePlaceholder || '+1 234 567 8900'}
                 />
               </div>
@@ -183,7 +186,7 @@ export function ContactForm() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-4 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-semibold rounded-xl transition-all duration-300 shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
+                className="brand-button w-full disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
               >
                 {isSubmitting ? (
                   <span className="flex items-center justify-center gap-2">

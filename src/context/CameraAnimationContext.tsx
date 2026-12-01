@@ -7,7 +7,7 @@ export function CameraAnimationProvider({ children }: { children: ReactNode }) {
   const [showForm, setShowForm] = useState(false)
 
   const startAnimation = useCallback(() => {
-    setAnimationPhase('fading')
+    setAnimationPhase('moving')
     setAnimationProgress(0)
     setShowForm(false)
   }, [])
