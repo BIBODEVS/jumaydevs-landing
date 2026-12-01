@@ -6,8 +6,11 @@ import './index.css'
 
 function HomePage() {
   return (
-    <div className="min-h-screen bg-[#050510]">
-      <LanguageSwitcher />
+    <div className="min-h-screen bg-[#101813]">
+      <header className="masthead">
+        <div className="brand"><img src="/jumay-devs.webp" alt="" width="48" height="48" />Jumay Devs</div>
+        <LanguageSwitcher />
+      </header>
       <HeroSection />
     </div>
   )

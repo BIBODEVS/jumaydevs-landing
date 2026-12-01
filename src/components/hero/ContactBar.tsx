@@ -3,14 +3,14 @@ import { TelegramIcon, EmailIcon, PhoneIcon, LocationIcon } from '../icons'
 export function ContactBar() {
   return (
     <div className="absolute bottom-0 left-0 right-0 z-10">
-      <div className="bg-gradient-to-t from-[#050510] to-transparent pt-16 pb-6">
-        <div className="max-w-6xl mx-auto px-4">
-          <div className="flex flex-wrap justify-center gap-6 md:gap-10 text-sm text-gray-400">
+      <div className="contact-strip">
+        <div className="mx-auto">
+          <div className="contact-links">
             <a 
               href="https://t.me/Jumaydev" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="flex items-center gap-2 hover:text-indigo-400 transition-colors"
+              className="flex items-center gap-2 hover:text-[#b1e2a7] transition-colors"
             >
               <TelegramIcon />
               <span>@Jumaydev</span>
@@ -18,7 +18,7 @@ export function ContactBar() {
             
             <a 
               href="mailto:jumaydev@gmail.com"
-              className="flex items-center gap-2 hover:text-indigo-400 transition-colors"
+              className="flex items-center gap-2 hover:text-[#b1e2a7] transition-colors"
             >
               <EmailIcon />
               <span>jumaydev@gmail.com</span>
@@ -26,7 +26,7 @@ export function ContactBar() {
             
             <a 
               href="tel:+998904790006"
-              className="flex items-center gap-2 hover:text-indigo-400 transition-colors"
+              className="flex items-center gap-2 hover:text-[#b1e2a7] transition-colors"
             >
               <PhoneIcon />
               <span>+998 90 479 00 06</span>

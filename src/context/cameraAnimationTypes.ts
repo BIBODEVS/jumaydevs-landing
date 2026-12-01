@@ -1,6 +1,6 @@
 import { createContext } from 'react'
 
-export type AnimationPhase = 'idle' | 'fading' | 'moving' | 'arrived' | 'returning'
+export type AnimationPhase = 'idle' | 'moving' | 'arrived' | 'returning'
 
 export interface CameraAnimationContextType {
   animationPhase: AnimationPhase

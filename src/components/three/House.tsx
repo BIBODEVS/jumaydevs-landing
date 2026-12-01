@@ -23,25 +23,25 @@ export function House({ position = [0, 0, -45] }: HouseProps) {
       {/* Main building */}
       <mesh position={[0, 4, 0]}>
         <boxGeometry args={[8, 8, 6]} />
-        <meshStandardMaterial color="#1a1a2e" roughness={0.7} />
+        <meshStandardMaterial color="#24392f" roughness={0.7} />
       </mesh>
 
       {/* Roof */}
       <mesh position={[0, 8.5, 0]} rotation={[0, Math.PI / 4, 0]}>
         <coneGeometry args={[6, 2, 4]} />
-        <meshStandardMaterial color="#16213e" roughness={0.8} />
+        <meshStandardMaterial color="#35463c" roughness={0.8} />
       </mesh>
 
       {/* Front entrance frame */}
       <mesh position={[0, 2.5, 3.01]}>
         <boxGeometry args={[3, 5, 0.2]} />
-        <meshStandardMaterial color="#0f3460" roughness={0.6} />
+        <meshStandardMaterial color="#41534a" roughness={0.6} />
       </mesh>
 
       {/* Door */}
       <mesh position={[0, 2, 3.15]}>
         <boxGeometry args={[1.8, 3.5, 0.1]} />
-        <meshStandardMaterial color="#2d1b4e" roughness={0.5} />
+        <meshStandardMaterial color="#374832" roughness={0.5} />
       </mesh>
 
       {/* Door handle */}
@@ -53,18 +53,18 @@ export function House({ position = [0, 0, -45] }: HouseProps) {
       {/* Door light glow effect */}
       <mesh ref={doorLightRef} position={[0, 2, 3.3]}>
         <planeGeometry args={[2.5, 4.5]} />
-        <meshBasicMaterial color="#6366f1" transparent opacity={0.3} />
+        <meshBasicMaterial color="#b5d7ae" transparent opacity={0.3} />
       </mesh>
 
       {/* Entrance light above door */}
-      <pointLight position={[0, 4.5, 3.5]} intensity={1} color="#6366f1" distance={10} decay={2} />
+      <pointLight position={[0, 4.5, 3.5]} intensity={1} color="#b5d7ae" distance={10} decay={2} />
       <mesh position={[0, 4.8, 3.2]}>
         <boxGeometry args={[0.4, 0.3, 0.3]} />
-        <meshStandardMaterial color="#1a1a2e" />
+        <meshStandardMaterial color="#24392f" />
       </mesh>
       <mesh position={[0, 4.6, 3.35]}>
         <sphereGeometry args={[0.12, 8, 8]} />
-        <meshBasicMaterial color="#8b5cf6" />
+        <meshBasicMaterial color="#f2d5a3" />
       </mesh>
 
       {/* Windows - left side */}
@@ -85,21 +85,21 @@ export function House({ position = [0, 0, -45] }: HouseProps) {
       {/* Steps */}
       <mesh position={[0, 0.15, 4]}>
         <boxGeometry args={[3, 0.3, 2]} />
-        <meshStandardMaterial color="#252550" roughness={0.8} />
+        <meshStandardMaterial color="#47564c" roughness={0.8} />
       </mesh>
       <mesh position={[0, 0.45, 4.5]}>
         <boxGeometry args={[2.5, 0.3, 1]} />
-        <meshStandardMaterial color="#252550" roughness={0.8} />
+        <meshStandardMaterial color="#47564c" roughness={0.8} />
       </mesh>
 
       {/* Welcome mat area glow */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 5]}>
         <planeGeometry args={[2, 1.5]} />
-        <meshBasicMaterial color="#4f46e5" transparent opacity={0.15} />
+        <meshBasicMaterial color="#93be87" transparent opacity={0.15} />
       </mesh>
 
       {/* Ambient glow from entrance */}
-      <pointLight position={[0, 2, 5]} intensity={0.8} color="#4f46e5" distance={8} decay={2} />
+      <pointLight position={[0, 2, 5]} intensity={0.8} color="#93be87" distance={8} decay={2} />
     </group>
   )
 }
@@ -116,19 +116,19 @@ function Window({ position, rotation = [0, 0, 0], size = [1, 1.5] }: WindowProps
       {/* Window frame */}
       <mesh>
         <boxGeometry args={[size[0] + 0.2, size[1] + 0.2, 0.1]} />
-        <meshStandardMaterial color="#0f3460" />
+        <meshStandardMaterial color="#41534a" />
       </mesh>
       
       {/* Window glass with glow */}
       <mesh position={[0, 0, 0.06]}>
         <planeGeometry args={size} />
-        <meshBasicMaterial color="#2a1a4e" transparent opacity={0.8} />
+        <meshBasicMaterial color="#4f604a" transparent opacity={0.8} />
       </mesh>
       
       {/* Window inner light */}
       <mesh position={[0, 0, 0.07]}>
         <planeGeometry args={[size[0] - 0.2, size[1] - 0.2]} />
-        <meshBasicMaterial color="#4f46e5" transparent opacity={0.3} />
+        <meshBasicMaterial color="#93be87" transparent opacity={0.3} />
       </mesh>
     </group>
   )

@@ -63,7 +63,7 @@ export function BuildingWithWindows({ position, height, width, depth, color, see
         <mesh key={i} position={[window.pos[0], window.pos[1], window.pos[2]]}>
           <planeGeometry args={[0.3, 0.4]} />
           <meshBasicMaterial 
-            color={window.lit ? '#ffd700' : '#1a1a2e'} 
+            color={window.lit ? '#e6c996' : '#24392f'}
             transparent
             opacity={window.lit ? 0.9 : 0.5}
           />

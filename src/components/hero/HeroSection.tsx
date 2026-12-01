@@ -8,7 +8,7 @@ import { CameraAnimationProvider } from '../../context/CameraAnimationContext'
 export function HeroSection() {
   return (
     <CameraAnimationProvider>
-      <div className="relative h-screen flex items-center justify-center overflow-hidden">
+      <div className="landing relative flex items-center overflow-hidden">
         {/* Three.js Canvas Background */}
         <div className="absolute inset-0">
           <Canvas>
@@ -17,7 +17,7 @@ export function HeroSection() {
         </div>
 
         {/* Gradient overlay for better text readability */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#050510] via-transparent to-[#050510]/50 pointer-events-none" />
+        <div className="city-shade absolute inset-0 pointer-events-none" />
 
         {/* Content */}
         <HeroContent />

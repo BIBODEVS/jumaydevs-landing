@@ -12,7 +12,7 @@ interface BuildingData {
   seed: number
 }
 
-const BUILDING_COLORS = ['#1a1a2e', '#16213e', '#0f3460', '#1a1a3e', '#252550', '#2d2d5a']
+const BUILDING_COLORS = ['#24392f', '#35463c', '#41534a', '#293b36', '#47564c', '#374e44']
 
 const SKYSCRAPER_POSITIONS: [number, number][] = [
   [-15, -10], [15, -10], [-20, -20], [20, -20],
